@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <div class="card-body">
+                            <h2>Title: {{post.title}}</h2>
+<div class="image-display">
+  <img [src]="selectedImage" *ngIf="selectedImage" width="70%" height="50%">
+</div>
+  <div class="image-thumbnails">
+  <img 
+    *ngFor="let img of post.images"  [src]="img"  class="thumbnail" 
+    (click)="showImage(img)" width="20%" height="50%">
+</div>
+
+            
+                    <p>Description: {{post.description}}</p>
+                      <p>Price : {{post.price}}</p>
+                      @if (post.availabilityStatus=="In Stock") {
+                   <p>availabilityStatus: In Stock</p>
+                    } @else {
+                         <p>availabilityStatus: Out of  Stock</p>
+                       }
+                        <p>Category : {{post.category}}</p>
+                     <p>Rating : {{post.rating}}</p>
+
+                     <p>dimensions :- Width: {{post.dimensions.width}} 
+                        heigh: {{post.dimensions.heigh}} 
+                         depth: {{post.dimensions.depth}}</p>
+                          <h3>Reviews</h3>
+  <div *ngFor="let review of post.reviews">
+    <p><strong>Reviewer:</strong> {{ review.reviewerName }} </p>
+       <p><strong>Comment:</strong> {{ review.comment }}</p>
+    <hr>
+  </div>
+
+
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <h3>Related Posts</h3>
+            <ul class="list-unstyled">
+                @for(item of allPosts | slice : -3; track $index){
+                    <li routerLink="/posts/{{item.id}}"> - 
+                        {{ item.title }} - {{ item.description }} - {{ item.price }} </li>
+                    
+
+                }
+              
+            </ul>
+        </div>
+    </div>
+</div>
